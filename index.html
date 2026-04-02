@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أنا آسف يا أحلام 🥺</title>
+    <style>
+        body { background-color: #f0f4f8; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Arial', sans-serif; text-align: center; overflow: hidden; }
+        .box { background: white; padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%; border: 2px solid #bcd4e6; position: relative; min-height: 350px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        h1 { color: #2c3e50; font-size: 22px; line-height: 1.5; margin-bottom: 20px; }
+        .btns { display: flex; gap: 15px; margin-top: 20px; justify-content: center; width: 100%; position: relative; }
+        button { padding: 12px 25px; font-size: 18px; border: none; border-radius: 50px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        #yesBtn { background-color: #4caf50; color: white; }
+        #noBtn { background-color: #e74c3c; color: white; position: relative; }
+        img { width: 170px; border-radius: 15px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <img id="myImg" src="https://media.tenor.com/yv9V-D5Yv78AAAAi/hello-kitty-sad.gif">
+        <h1 id="myText">يا أحلام.. أدري إني زعلتك، بس والله ما تهونين علي 🥺❤️</h1>
+        <div class="btns">
+            <button id="yesBtn" onclick="next()">خلاص سامحتك ✨</button>
+            <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">لأ ما بسامح</button>
+        </div>
+    </div>
+
+    <script>
+        let step = 0;
+        const info = [
+            { t: "يعني الحين صافي يا لبن؟ 🥛🌸", i: "https://media.tenor.com/fMv9_5KkH7gAAAAi/hello-kitty-peace.gif", b: "صافي يا لبن 🥰" },
+            { t: "وعد ما تزعلين مني مرة ثانية؟ ترا قلبي صغير ما يتحمل زعل أحلام 🥺", i: "https://media.tenor.com/uR2I_2X5Y8UAAAAi/hello-kitty-cry.gif", b: "وعد ❤️" },
+            { t: "كفووو! الحين رجعت الابتسامة لأحلام.. أحلى اعتذار لأغلى شخص! ✨🎁", i: "https://media.tenor.com/0z_Bq-yGf8AAAAAi/hello-kitty-my-melody.gif", b: "شكراً يا ذوق", final: true }
+        ];
+
+        function next() {
+            if (step < info.length) {
+                document.getElementById('myText').innerText = info[step].t;
+                document.getElementById('myImg').src = info[step].i;
+                document.getElementById('yesBtn').innerText = info[step].b;
+                
+                // إخفاء زر الرفض في المراحل القادمة
+                document.getElementById('noBtn').style.display = 'none';
+                
+                if (info[step].final) {
+                    confetti();
+                }
+                step++;
+            } else {
+                alert("ربي يحفظك يا أحلام وما يجيب زعل بيننا ❤️");
+            }
+        }
+
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.position = "absolute";
+            noBtn.style.left = Math.random() * 80 + "vw";
+            noBtn.style.top = Math.random() * 80 + "vh";
+        }
+
+        function confetti() {
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = "🌸";
+                heart.style.position = "fixed";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.top = "100vh";
+                heart.style.animation = `up ${Math.random() * 2 + 2}s linear forwards`;
+                document.body.appendChild(heart);
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes up {
+            to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</body>
+</html>
